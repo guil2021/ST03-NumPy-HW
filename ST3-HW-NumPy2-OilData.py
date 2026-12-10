@@ -40,7 +40,10 @@ print()
 
 # Step 4: Print the total production for each oil well.
 print("----------------------------------------------- STEP FOUR -----------------------------------------------")
+#each well is a row, so sum across each row (axis=1) to get one total per well
 
+well_totals = productionArray.sum(axis=1)
+print(well_totals)
 
 
 print()
@@ -49,8 +52,9 @@ print()
 #    array containing the transportation cost for each production value. Print the array and the total cost.
 print("----------------------------------------------- STEP FIVE -----------------------------------------------")
 
-
-
+transportation_cost = productionArray*0.02
+print(transportation_cost)
+print(f'The total transportation cost is: {transportation_cost.sum()}')
 
 
 print()
@@ -59,16 +63,16 @@ print()
 #             transportation costs. Store the result in a new array and print it.
 print("----------------------------------------------- STEP SIX -----------------------------------------------")
 
-
-
-
+net_production = productionArray - transportation_cost
+print(net_production)
 
 print()
 
 # Step 7: Print the production data (ie. the rows) only for the second and fourth oil well.
 print("----------------------------------------------- STEP SEVEN -----------------------------------------------")
 
-
+second_and_fourth_data= productionArray[[1,3]]
+print(second_and_fourth_data)
 
 print()
 
@@ -77,7 +81,9 @@ print()
 print("----------------------------------------------- STEP EIGHT -----------------------------------------------")
 newWell = np.array([17.89, 13.59, 107.89, 176.88, 56.78])
 
-
+#vstack adds the new well as an additional row
+productionArray = np.vstack((productionArray, newWell))
+print(productionArray)
 
 
 print()
@@ -87,9 +93,15 @@ print()
 #             Print the array before and after the update to see the change.
 print("----------------------------------------------- STEP NINE -----------------------------------------------")
 
+print('Before')
+print(productionArray)
 
+#Well #3 is row 2, day 4 is column 3 (both 0-indexed)
+productionArray[2,3] = 20.14
 
-
+print()
+print('After:')
+print(productionArray)
 
 
 print()

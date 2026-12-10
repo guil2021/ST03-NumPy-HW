@@ -14,13 +14,18 @@ productionArray = np.array([
 # Step 1: Print the total oil production across all wells.
 print("----------------------------------------------- STEP ONE -----------------------------------------------")
 
-
+total_oil_production = productionArray.sum()
+print(f'The total production across all wells is : {total_oil_production}')
 
 print()
 
 # Step 2: What was the smallest and largest daily production amount recorded? Print them.
 print("----------------------------------------------- STEP TWO -----------------------------------------------")
 
+smallest = productionArray.min()
+largest  =productionArray.max()
+print(f'Smallest daily production: {smallest}')
+print(f'Largest daily production: {largest}')
 
 
 print()
@@ -28,7 +33,8 @@ print()
 # Step 3: Print an array containing only the production amounts that are greater than or equal to 100.
 print("----------------------------------------------- STEP THREE -----------------------------------------------")
 
-
+Large_production = productionArray[productionArray>= 100]
+print (Large_production)
 
 print()
 
